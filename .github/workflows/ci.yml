@@ -12,7 +12,7 @@ jobs:
         with:
           dockerfile: app/Dockerfile
           failure-threshold: warning
-      - run: yamllint -d "{extends: relaxed, rules: {line-length: disable}}" .
+      - run: yamllint .
       - run: shellcheck incidents/*.sh
 
   build-scan:
