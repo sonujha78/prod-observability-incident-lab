@@ -1,0 +1,11 @@
+.env
+*.pem
+*.key
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.retry
+__pycache__/
+.venv/
+*.log
