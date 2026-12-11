@@ -1,0 +1,19 @@
+name: lab
+services:
+  grafana:
+    image: grafana/grafana:12.1.1
+    restart: unless-stopped
+    networks: [lab]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set it in compose/.env}
+    volumes:
+      - grafana:/var/lib/grafana
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  grafana: { external: true, name: lab-grafana }
