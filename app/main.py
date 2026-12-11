@@ -45,3 +45,16 @@ def items():
     with pool.connection() as conn:
         rows = conn.execute("SELECT id, name FROM items ORDER BY id LIMIT 50").fetchall()
     return {"hits": cache.incr("items_hits"), "items": [{"id": r[0], "name": r[1]} for r in rows]}
+
+
+if os.getenv("CHAOS") == "1":
+    hoard = []
+
+    @app.post("/chaos/leak")
+    def leak(mb: int = 10):
+        hoard.append(b"x" * (mb * 1024 * 1024))
+        return {"held_mb": sum(len(x) for x in hoard) // 1048576}
+
+    @app.get("/chaos/error")
+    def error():
+        raise HTTPException(500, "simulated failure")

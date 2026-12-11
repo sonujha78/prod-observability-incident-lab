@@ -1,0 +1,6 @@
+name: lab
+services:
+  app:
+    environment:
+      CHAOS: "1"
+    memswap_limit: 256m
