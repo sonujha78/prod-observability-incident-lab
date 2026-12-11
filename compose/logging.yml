@@ -1,0 +1,22 @@
+name: lab
+services:
+  loki:
+    image: grafana/loki:3.5.3
+    restart: unless-stopped
+    networks: [lab]
+    command: ["-config.file=/etc/loki/config.yml"]
+    volumes:
+      - ../monitoring/loki.yml:/etc/loki/config.yml:ro
+      - loki:/loki
+    mem_limit: 512m
+  alloy:
+    image: grafana/alloy:v1.10.1
+    restart: unless-stopped
+    networks: [lab]
+    command: ["run", "/etc/alloy/config.alloy"]
+    volumes:
+      - ../monitoring/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    mem_limit: 256m
+volumes:
+  loki: { external: true, name: lab-loki }
