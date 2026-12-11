@@ -11,6 +11,7 @@ services:
   postgres:
     <<: *common
     image: postgres:17-alpine
+    command: ["postgres", "-c", "log_min_duration_statement=200"]
     environment:
       POSTGRES_USER: app
       POSTGRES_DB: app

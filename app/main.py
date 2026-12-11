@@ -58,3 +58,9 @@ if os.getenv("CHAOS") == "1":
     @app.get("/chaos/error")
     def error():
         raise HTTPException(500, "simulated failure")
+
+    @app.get("/chaos/search")
+    def search(user_id: int = 42):
+        with pool.connection() as conn:
+            row = conn.execute("SELECT count(*) FROM events WHERE user_id = %s", (user_id,)).fetchone()
+        return {"count": row[0]}
